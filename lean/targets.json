@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-200029-FB8D-BarryConjecture27RiordanProductionRowPolynomials",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $N\\ge 1$, let $B_N=(\\binom{i}{j})_{0\\le i,j<N}$ be the Pascal matrix (with $\\binom{i}{j}=0$ for $j>i$). Let $S_N$ be the identity matrix with its first row replaced by all ones. Define the infinite lower-triangular array $A=(a_{r,k})_{r,k\\ge0}$ by taking row $r$ to be the first row of $(B_{r+1}S_{r+1})^{-1}$, padded with zeros.\n\nSet $Q_{i,k}=a_{i+1,k}$, and generate an array $G=(g_{n,k})_{n,k\\ge0}$ from the unit row by right multiplication with $Q$, that is,\n$$\ng_{0,k}=\\begin{cases}1&k=0,\\\\0&k>0,\\end{cases}\n\\qquad\ng_{n+1,k}=\\sum_{i=0}^{n}g_{n,i}Q_{i,k}.\n$$\nWrite $P_n(X)=\\sum_{k=0}^{n}g_{n,k}X^k$ for the polynomial of row $n$.\n\nProve that for every integer $n\\ge0$,\n$$\nP_n(X)=1+(1-X)\\sum_{i=0}^{n-1}\\prod_{j=0}^{i-1}(1-X+j).\n$$",
+          "title": "Barry’s Conjecture 27 on Riordan Production Row Polynomials",
+          "value": "The conjecture gives one rising-factorial identity describing every row of an array constructed from finite principal matrix inverses."
+        },
+        "zh": {
+          "statement": "对每个整数 $N\\ge1$，设 $B_N=(\\binom{i}{j})_{0\\le i,j<N}$ 为帕斯卡矩阵（当 $j>i$ 时 $\\binom{i}{j}=0$），$S_N$ 为将单位矩阵首行替换为全 $1$ 所得的矩阵。定义无穷下三角阵 $A=(a_{r,k})_{r,k\\ge0}$，其第 $r$ 行为 $(B_{r+1}S_{r+1})^{-1}$ 的首行，并在右侧补零。\n\n令 $Q_{i,k}=a_{i+1,k}$。从单位行出发，逐次右乘 $Q$ 生成数组 $G=(g_{n,k})_{n,k\\ge0}$，即\n$$\ng_{0,k}=\\begin{cases}1&k=0,\\\\0&k>0,\\end{cases}\n\\qquad\ng_{n+1,k}=\\sum_{i=0}^{n}g_{n,i}Q_{i,k}.\n$$\n记第 $n$ 行的多项式为 $P_n(X)=\\sum_{k=0}^{n}g_{n,k}X^k$。\n\n证明对每个整数 $n\\ge0$，\n$$\nP_n(X)=1+(1-X)\\sum_{i=0}^{n-1}\\prod_{j=0}^{i-1}(1-X+j).\n$$",
+          "title": "Barry 猜想 27：Riordan 生产矩阵的行多项式",
+          "value": "该猜想用统一的升阶乘恒等式刻画由有限主子矩阵求逆构造的数组的每一行。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Barry"
+        ],
+        "locator": "arXiv:2108.13537v1, §8, p. 22, Conjecture 27. Generated array and construction on pp. 18–21.",
+        "path": "README.md",
+        "prior_credit": "Paul Barry proposed the row polynomial identity in Conjecture 27 of the 2021 preprint. TrureTuring’s cited fixed declaration proves the complete formula over the integer polynomial ring, including the row of index zero.\n\nPaul Barry 在 2021 年预印本的猜想 27 中提出该行多项式恒等式。所引用的 TrureTuring 固定声明在整数多项式环中证明完整公式，涵盖下标为零的行。",
+        "revision": "452c474f9258d80703b6a1e49cd80f0bd386d4eb",
+        "sha256": "0a53bcaf80bcc5dc411b76cd1d04424c947695b16dd6c86dcbb497f4b88f4d9f"
+      },
+      "state": "preparing",
+      "target_digest": "26b755e3d70cb6884dacf033f0ea2965f7f6f920e4f30cc5cbbc8d6af2fd4cb8"
+    }
+  }
 }
