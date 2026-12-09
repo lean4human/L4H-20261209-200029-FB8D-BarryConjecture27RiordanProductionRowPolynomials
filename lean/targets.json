@@ -24,6 +24,30 @@
           "value": "该猜想用统一的升阶乘恒等式刻画由有限主子矩阵求逆构造的数组的每一行。"
         }
       },
+      "review": {
+        "boundary_cases": "The first collected row uses block size one. The first production row uses size two. At n equal to zero the row is the unit row and the outer sum is empty.",
+        "correspondence": {
+          "conclusion": "For each natural n, the generated row polynomial is one plus the product of (1−X) and the sum of the first n rising products in (1−X).",
+          "correspondence": "The displayed row (2,−1,0,…) fixes the production shift. The displayed degree-three polynomial fixes the rising factorial interpretation. Both match the frozen Lean clauses.",
+          "definitions": "The frozen definitions use finite Pascal times the modified identity, collect the finite inverse first rows with zero padding, then shift by one and generate rows by right multiplication.",
+          "hypotheses": "Every index is zero-based and all coefficients are integers. The source blocks are invertible as products of triangular integer matrices with unit diagonal.",
+          "reviewer": "site-review-NNT9aveb3ulOlT1ToiTZt7WEmRuW_4Fe9ABca9BQNlY",
+          "scope": "The positive equality covers all rows of the particular array in Conjecture 27. The production array for its inverse coefficient array is a distinct display following the conjecture.",
+          "source_statement": "Section 8, printed page 22, states Conjecture 27 for the row polynomials of the array displayed on page 21. Pages 18–19 specify its source matrix construction."
+        },
+        "dependencies": "The frozen target uses Mathlib matrix, integer polynomial and finite sum and product definitions. The fixed TrureTuring theorem serves as the subsequent proof reference.",
+        "domains": "The finite source blocks take positive sizes, the production and generated entries use natural row and column indices, and the equality is in Polynomial ℤ.",
+        "evidence": {
+          "audit_sha256": "c0d910089e1b609b3ff83da0bf93e041ae862e2dfe9286e9b903cedc249038ee",
+          "owner_pull_request": 1,
+          "proposal_sha256": "27fa460d1129ba45b4a6d33e2a913f208a81db18fe6c1ed526777474de75e17f"
+        },
+        "nonvacuity": "The fixed triangular factors have determinant one, so every relevant matrix inverse exists over ℤ. The recurrence starts with an actual unit row and uses these specified entries.",
+        "preparer": "site-publication-452c474f9258d80703b6a1e49cd80f0bd386d4eb",
+        "reviewer": "site-review-NNT9aveb3ulOlT1ToiTZt7WEmRuW_4Fe9ABca9BQNlY",
+        "source_sha256": "0a53bcaf80bcc5dc411b76cd1d04424c947695b16dd6c86dcbb497f4b88f4d9f",
+        "target_digest": "26b755e3d70cb6884dacf033f0ea2965f7f6f920e4f30cc5cbbc8d6af2fd4cb8"
+      },
       "source": {
         "authors": [
           "Paul Barry"
@@ -34,7 +58,7 @@
         "revision": "452c474f9258d80703b6a1e49cd80f0bd386d4eb",
         "sha256": "0a53bcaf80bcc5dc411b76cd1d04424c947695b16dd6c86dcbb497f4b88f4d9f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "26b755e3d70cb6884dacf033f0ea2965f7f6f920e4f30cc5cbbc8d6af2fd4cb8"
     }
   }

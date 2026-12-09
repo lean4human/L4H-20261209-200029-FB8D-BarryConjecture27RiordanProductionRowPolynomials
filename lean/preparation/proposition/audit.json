@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Choosing j larger than i yields zero. At size one the single entry is one, as in the first inverse block example.",
+      "clause": "pascal-matrix",
+      "conclusion": "This clause specifies the finite Pascal matrix used for the left factor of the product defining the conjecture.",
+      "definitions": "The entry in row i and column j is i choose j, cast from its natural number value into the integer matrix.",
+      "dependencies": "Mathlib provides Nat.choose, Fin N and the integer coefficient type. These determine the entries without assuming the identity.",
+      "hypotheses": "The size N is positive in the source construction. Subsequent inverse rows use positive sizes by construction.",
+      "nonvacuity": "The size-one matrix is already a concrete source instance and all higher positive sizes use the same entry rule.",
+      "quantifiers": "For each positive integer N in the source, Fin N contains precisely the zero-based indices from zero up to N exclusive.",
+      "scope_and_credit": "Barry starts from the binomial matrix in Section 8. Its restriction is the Pascal matrix used in the frozen statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one the update vanishes, so the multiplier and the block are both the one-by-one identity.",
+      "clause": "source-block",
+      "conclusion": "The Lean block is Pascal times the multiplier on its right. For i,j below N, each nonzero Pascal entry in row i has column at most i, so the finite product agrees with the principal block of the infinite product.",
+      "definitions": "The first-row update has value one precisely in row zero off the diagonal. Adding it to the identity yields the source multiplier.",
+      "dependencies": "The finite block only uses Pascal and the identity plus the row update. The fixed source inverse statement at lines 149–153 independently records invertibility.",
+      "hypotheses": "The fixed Pascal factor and the fixed first-row multiplier have unit diagonals and are triangular over the integers.",
+      "nonvacuity": "Both factors have determinant one at each positive size, so their integer product admits the genuine inverse required by the source.",
+      "quantifiers": "For every positive size N, the multiplier and product are square on the same Fin N row and column index sets.",
+      "scope_and_credit": "Barry defines the multiplier and multiplication order on pages 18–19. The product is one specific source construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite index guard sends columns beginning at i plus two to zero. For i equal to zero the first production row comes from the two-by-two block.",
+      "clause": "collected-inverses-and-shift",
+      "conclusion": "The displayed unit row is followed by (2,−1,0,…), the row of A with index one. This selects the shifted Q under the paper’s convention.",
+      "definitions": "The row at index i plus one of A comes from the block of size i plus two. Lean reads its inverse at row zero and column k within that block.",
+      "dependencies": "The sourceBlock definition and the integer matrix inverse supply the entries. The Lean guard supplies zero padding beyond the finite block.",
+      "hypotheses": "The source uses the first row of each principal-block inverse. Its triangular factors ensure an inverse over the integers for every relevant size.",
+      "nonvacuity": "The first two rows of A in the source are distinct. The second generated row fixes the shift and makes the recurrence interpretation testable.",
+      "quantifiers": "The collected row r is indexed from zero and comes from a block of size r plus one. A production entry is defined for every natural i and k.",
+      "scope_and_credit": "Barry’s displays on pages 19 and 21 give the construction and row shift. The explicit shift spells out the production convention used there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At row zero the two cases cover every natural column. At the first successor the sum has one term and gives the first row of Q.",
+      "clause": "right-generated-rows",
+      "conclusion": "The factor order and indices in generatedRow are g at n,i followed by production at i,k. The range n plus one includes i equal to n.",
+      "definitions": "The initial row has one at k equal to zero and zero in positive columns. Each successor row is the previous row multiplied on the right by Q.",
+      "dependencies": "Lean uses structural recursion on the row index and a finite sum over the support of the preceding row.",
+      "hypotheses": "The row at n has support through column n by the unit-row initialization and the zero padding in each production row.",
+      "nonvacuity": "The starting row and the matrix entries fix each entire generated row. The resulting first two rows agree with Barry’s display.",
+      "quantifiers": "For every natural column k, the generated entry is defined at row zero and recursively at row n plus one for every natural n.",
+      "scope_and_credit": "Barry’s generated array on page 21 is the object retained. Right multiplication also follows from the production convention in Section 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unit row starts the bound at n equal to zero. Column n is included when encoding row n and all larger columns are zero.",
+      "clause": "production-support",
+      "conclusion": "For a successor row, each contributing i is at most n, and hence each nonzero factor lies in a column at most n plus one.",
+      "definitions": "The guarded production entry is zero for k at least i plus two, which is exactly k greater than i plus one.",
+      "dependencies": "The boundary branch of production and the finite index range of generatedRow supply the bound used in the row polynomial.",
+      "hypotheses": "The support property follows from the finite block and finite sums. It imposes no adjustable sparsity hypothesis on the conjecture.",
+      "nonvacuity": "Column zero in the unit row is nonzero, so the support description bounds an actual generated sequence of rows.",
+      "quantifiers": "Every natural production index i satisfies the stated bound on its nonzero columns. Each generated row n has the claimed support bound.",
+      "scope_and_credit": "The zero padding formalizes the finite rows displayed by Barry. The support bound justifies reading precisely those row coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n equal to zero there is one column in the finite sum with exponent zero and coefficient one.",
+      "clause": "row-polynomial",
+      "conclusion": "The frozen rowSum is the polynomial whose coefficient at column k is the matrix entry g at n,k. Equality later is in Polynomial ℤ.",
+      "definitions": "The rowPolynomial definition uses each zero-based column index as the exponent and multiplies that monomial by the corresponding signed integer coefficient.",
+      "dependencies": "The rowSum definition combines Fin indexing with rowPolynomial on frozen Target lines 22–23 and generatedRow on lines 30–32.",
+      "hypotheses": "Polynomial coefficients are integers, as supplied by generatedRow. The finite support established above gives the inclusive upper bound n.",
+      "nonvacuity": "Barry lists 1, 2−x and x²−3x+3 as the first polynomials. Their coefficients in ascending powers reproduce the generated rows.",
+      "quantifiers": "Each natural row index n gives one polynomial by summing over the column set Fin of n plus one.",
+      "scope_and_credit": "The paper attributes the polynomials to the generated array on page 21. The formal variable X corresponds to the source variable x.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The outer range is empty for n equal to zero and the product at i equal to zero is one, agreeing with the source base row.",
+      "clause": "all-rows-identity",
+      "conclusion": "The target asserts Barry’s positive equality in the integer polynomial ring. It is an identity of polynomials in the indeterminate X.",
+      "definitions": "The left side is the previously defined rowSum. The right side is one plus the product of (1−X) and the sum of the first n rising products.",
+      "dependencies": "The target uses rowSum and finite ranges for both index bounds. The factor C of j embeds the integer j as a constant polynomial.",
+      "hypotheses": "There is no antecedent. The Pascal block, shifted production entries and generated rows are fixed by the earlier construction.",
+      "nonvacuity": "The left side is defined independently by finite inverses and right multiplication. The identity compares that row polynomial with a closed expression.",
+      "quantifiers": "The Lean binder for every n in ℕ gives the same nonnegative row-index range as the frozen statement, including the first displayed row.",
+      "scope_and_credit": "Paul Barry states the conjecture on page 22 of arXiv:2108.13537v1. TrureTuring supplies the separately cited proof of this same positive equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finset conventions give one for the empty product at i equal to zero and zero for the empty outer sum at n equal to zero.",
+      "clause": "rising-product-conventions",
+      "conclusion": "The same product appears in Lean as a range-i product of one minus X plus the integer constant polynomial C of j.",
+      "definitions": "The source symbol is expanded as the rising factorial with successive factors one minus X plus j, interpreted in the integer polynomial ring.",
+      "dependencies": "Finite sum and product conventions, together with the constant embedding into Polynomial ℤ, give the precise expansion used by the target.",
+      "hypotheses": "The displayed cubic polynomial −x³+5x²−8x+5 determines the rising sign convention and the starting factor.",
+      "nonvacuity": "The degree-three example distinguishes rising and falling products. The printed quadratic and cubic coefficients fix the former reading.",
+      "quantifiers": "The index i runs from zero through n minus one. For each such i, the product runs over all natural j strictly below i.",
+      "scope_and_credit": "This is a disambiguation of Barry’s notation by his displayed rows, and the same expansion appears in the fixed upstream theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "27fa460d1129ba45b4a6d33e2a913f208a81db18fe6c1ed526777474de75e17f",
+  "repository": "lean4human/L4H-20261209-200029-FB8D-BarryConjecture27RiordanProductionRowPolynomials",
+  "reviewer_operation": "site-review-NNT9aveb3ulOlT1ToiTZt7WEmRuW_4Fe9ABca9BQNlY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Pages 18–19 specify the right multiplier, principal products and collected first rows of their inverses. Page 21 identifies the generated array, its right-multiplication convention via the displayed rows and the rising-factorial convention via the cubic. Conjecture 27 on page 22 states the full equality with the upper limit n−1. The eight clauses cover the construction, index ranges, support, integer coefficients, positive equality and empty operations.",
+  "source_digest": "0a53bcaf80bcc5dc411b76cd1d04424c947695b16dd6c86dcbb497f4b88f4d9f",
+  "target_id": "proposition"
+}
